@@ -1,2 +1,2 @@
-# Holds SMTP and reCAPTCHA passwords: kept on the server only, never in Git
-public/submission.php
+# Real settings file holds SMTP and reCAPTCHA passwords: server only, never in Git
+paratha-stop-config.php

@@ -31,6 +31,12 @@ One workflow, **Upload to staging or live** (`.github/workflows/deploy.yml`), se
 
 The cPanel upload only sends files that changed, tracked in `.deploy-manifest.json` on the server.
 
+## Franchise enquiry form
+
+`public/submission.php` sends franchise enquiries with PHPMailer and checks them with reCAPTCHA v3. Its passwords are not in this repo: they live in `paratha-stop-config.php`, which must be uploaded to the cPanel **home folder** (the folder containing `public_html`), never inside the website folder. `submission.php` looks for it in each folder above itself, so one copy serves live and staging.
+
+Use `config/paratha-stop-config.example.php` as the template. Add the staging hostname to `allowed_hostnames` if you want to test the form on staging.
+
 ## Before the first live upload
 
 The live server currently runs WordPress. Most hosting serves `index.php` before `index.html`, so WordPress will keep showing until it is removed. Back up the WordPress site and remove it from the live folder first. The new `.htaccess` replaces the WordPress one.
