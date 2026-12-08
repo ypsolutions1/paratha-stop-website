@@ -5,3 +5,7 @@ RewriteRule ^franchise/?$ /#franchise [R=301,NE,L]
 RewriteRule ^locations/?$ /#locations [R=301,NE,L]
 RewriteRule ^privacy-policy/?$ /#privacy-policy [R=301,NE,L]
 RewriteRule ^terms-conditions/?$ /#terms-conditions [R=301,NE,L]
+
+<IfModule mime_module>
+    AddHandler application/x-httpd-ea-php83 .php .php8 .phtml
+</IfModule>

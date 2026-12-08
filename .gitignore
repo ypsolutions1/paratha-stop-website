@@ -1,0 +1,2 @@
+# Holds SMTP and reCAPTCHA passwords: kept on the server only, never in Git
+public/submission.php
