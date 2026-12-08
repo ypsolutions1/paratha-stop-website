@@ -1,0 +1,62 @@
+name: Deploy to production
+
+# Only runs when started by hand from the Actions tab, after staging has been checked.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "production" to confirm you have checked staging'
+        required: true
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload site to production
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://www.parathastop.co.uk
+    steps:
+      - name: Check the confirmation
+        env:
+          CONFIRM: ${{ github.event.inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "production" ]; then
+            echo "::error::Deployment cancelled. Type production in the confirm box to deploy."
+            exit 1
+          fi
+
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Check the production FTP secrets are set
+        env:
+          SERVER: ${{ secrets.PRODUCTION_FTP_SERVER }}
+          USERNAME: ${{ secrets.PRODUCTION_FTP_USERNAME }}
+          PASSWORD: ${{ secrets.PRODUCTION_FTP_PASSWORD }}
+          DIR: ${{ secrets.PRODUCTION_FTP_DIR }}
+        run: |
+          missing=""
+          [ -z "$SERVER" ]   && missing="$missing PRODUCTION_FTP_SERVER"
+          [ -z "$USERNAME" ] && missing="$missing PRODUCTION_FTP_USERNAME"
+          [ -z "$PASSWORD" ] && missing="$missing PRODUCTION_FTP_PASSWORD"
+          [ -z "$DIR" ]      && missing="$missing PRODUCTION_FTP_DIR"
+          if [ -n "$missing" ]; then
+            echo "::error::Add these repository secrets before deploying:$missing"
+            exit 1
+          fi
+
+      - name: Upload the public folder over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.PRODUCTION_FTP_SERVER }}
+          username: ${{ secrets.PRODUCTION_FTP_USERNAME }}
+          password: ${{ secrets.PRODUCTION_FTP_PASSWORD }}
+          server-dir: ${{ secrets.PRODUCTION_FTP_DIR }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./public/

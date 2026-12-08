@@ -1,0 +1,7 @@
+# Send old WordPress page addresses to the new sections
+RewriteEngine On
+RewriteRule ^our-story/?$ /#our-story [R=301,NE,L]
+RewriteRule ^franchise/?$ /#franchise [R=301,NE,L]
+RewriteRule ^locations/?$ /#locations [R=301,NE,L]
+RewriteRule ^privacy-policy/?$ /#privacy-policy [R=301,NE,L]
+RewriteRule ^terms-conditions/?$ /#terms-conditions [R=301,NE,L]

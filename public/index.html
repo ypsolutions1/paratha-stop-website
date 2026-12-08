@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paratha Stop – South-Asian street food & home-style cooking</title>
+<meta name="description" content="Paratha Stop brings the authentic taste of South-Asian street food and home-style cooking to Blackburn, Bolton, Bradford and Bury. Order online for click & collect.">
+<link rel="icon" href="images/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Permanent+Marker&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FBF4E4; --ink:#2F1110; --muted:#6B5550;
+  --brown:#2F1110; --on-brown:#FFF8E6; --orange:#E96927; --yellow:#F9EB7D;
+  --cream:#FFF6D9; --head-bg:#111A21; --head-ink:#FFF8E6; --head-muted:#C9C2B8;
+  --line:#EADFCC; --chilli:#B8321E;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A0D0B; --surface:#26140F; --ink:#F7EDE4; --muted:#C7B2A8;
+    --brown:#45201A; --on-brown:#FFF8E6; --orange:#F07A3A; --yellow:#F9EB7D;
+    --line:#3D2520; --chilli:#F0705A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A0D0B; --surface:#26140F; --ink:#F7EDE4; --muted:#C7B2A8;
+  --brown:#45201A; --on-brown:#FFF8E6; --orange:#F07A3A; --yellow:#F9EB7D;
+  --line:#3D2520; --chilli:#F0705A;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--head-bg)}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.005em;margin:0}
+p{margin:0 0 1em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--head-bg);color:var(--head-ink);border-bottom:0}
+.bar{display:flex;align-items:center;gap:2rem;height:92px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.35rem/1 "Alfa Slab One",system-ui,sans-serif;letter-spacing:-.02em}
+.brand img{height:76px;width:auto;display:block}
+header .brand img{filter:drop-shadow(1.5px 0 0 #FFF6D9) drop-shadow(-1.5px 0 0 #FFF6D9) drop-shadow(0 1.5px 0 #FFF6D9) drop-shadow(0 -1.5px 0 #FFF6D9)}
+nav ul{list-style:none;display:flex;gap:1.75rem;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600;color:var(--head-muted);padding:.4rem 0;border-bottom:3px solid transparent}
+nav a:hover{color:var(--head-ink)}
+nav a[aria-current="page"]{color:var(--head-ink);border-bottom-color:var(--orange)}
+.bar .btn{margin-left:auto}
+.menu-toggle{display:none;background:none;border:1.5px solid var(--head-ink);border-radius:8px;width:44px;height:44px;color:var(--head-ink);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:0 1.35rem;border-radius:999px;font:600 1rem/1 "Figtree",system-ui,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--orange);color:#2F1110}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-green{background:var(--brown);color:var(--on-brown)}
+.btn-dark{background:#2F1110;color:#FFF8E6}
+.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
+@media (max-width:860px){
+  nav{display:none;position:absolute;top:92px;left:0;right:0;background:var(--head-bg);border-bottom:3px solid var(--orange)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:.5rem clamp(1.25rem,4vw,2.5rem) 1rem}
+  nav a{display:block;padding:.85rem 0;border-bottom:1px solid #2A343C;font-size:1.1rem}
+  nav a[aria-current="page"]{border-bottom-color:#2A343C;color:#E96927}
+  .brand img{height:52px}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:.75rem;order:3}
+  .bar .btn{min-height:42px;padding:0 1rem;font-size:.95rem}
+}
+
+/* Pages */
+.page{display:none}
+.page.active{display:block}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+
+/* Hero */
+.hero{background:radial-gradient(ellipse at 75% 45%,#3A2418 0%,#111A21 55%);border-top:1px solid #1E2A33;color:#FFF8E6;padding:clamp(3rem,7vw,5.5rem) 0;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#E96927 0 40px,#F9EB7D 40px 80px)}
+.hero .corner{position:absolute;width:220px;height:220px;color:#C9A24B;opacity:.45;pointer-events:none}
+.hero .corner.tl{left:-70px;top:-70px}.hero .corner.br{right:-70px;bottom:-60px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);margin-bottom:1.5rem;color:#E96927}
+.hero p{font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:38ch;color:#E9DED2;margin-bottom:2rem}
+.hero .actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.hero .btn-ghost{color:#FFF8E6}
+.hero .btn-dark{background:#E96927;color:#2F1110}
+.hero-photo{position:relative;justify-self:center;width:100%;max-width:440px;margin:0;aspect-ratio:4/5}
+.hero-photo::before{content:"";position:absolute;inset:0;border-radius:220px 220px 28px 28px;background:#E96927;transform:translate(18px,18px) rotate(3deg)}
+.hero-photo::after{content:"";position:absolute;inset:0;border-radius:220px 220px 28px 28px;border:2px solid #F9EB7D;transform:translate(-14px,-14px) rotate(-2deg);pointer-events:none}
+.hero-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:220px 220px 28px 28px;box-shadow:0 30px 60px rgba(0,0,0,.55);display:block;animation:rise .8s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-photo img{animation:none}}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo{max-width:240px;order:-1;margin-bottom:.5rem;justify-self:center}
+}
+
+/* Click & collect */
+.collect h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:.5rem}
+.collect .lead{color:var(--muted);margin-bottom:2rem}
+.branch-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media (max-width:1100px){.branch-row{grid-template-columns:repeat(2,1fr)}}
+.branch-link{display:flex;justify-content:space-between;align-items:center;padding:1.5rem;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;background:var(--bg)}
+.branch-link:hover{border-color:var(--orange)}
+.branch-link strong{display:block;font:400 1.4rem/1.15 "Alfa Slab One",Rockwell,Georgia,serif}
+.branch-link span{color:var(--muted);font-size:.95rem}
+.branch-link .go{width:44px;height:44px;border-radius:50%;background:var(--orange);color:#2F1110;display:grid;place-items:center;flex:none}
+@media (max-width:760px){.branch-row{grid-template-columns:1fr}}
+
+/* Deals strip */
+.deals{background:#F9EB7D;color:#2F1110;padding:2.25rem 0}
+.deals-row{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.deals h2{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:.25rem}
+.deals p{margin:0}
+
+/* Vision */
+.vision{padding-top:0}
+.v-head{text-align:center;max-width:46rem;margin:0 auto clamp(2rem,5vw,3rem)}
+.v-head h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:1rem}
+.v-head h2 span{color:var(--orange)}
+.v-head p{color:var(--muted);font-size:1.15rem;margin:0}
+.v-stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,3rem);counter-reset:none}
+.v-card{position:relative;background:#F7F5F1;color:#1C232A;border:1px solid #E8E3DA;border-radius:22px;padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem}
+.v-card:not(:last-child)::after{content:"";position:absolute;right:calc(-1 * clamp(1rem,3vw,3rem) / 2 - 11px);top:46%;width:22px;height:22px;background:#E96927;clip-path:polygon(0 25%,55% 25%,55% 0,100% 50%,55% 100%,55% 75%,0 75%);z-index:1}
+.v-tag{display:flex;align-items:center}
+.v-tag b{width:46px;height:46px;border-radius:50%;background:#E96927;color:#fff;display:grid;place-items:center;font:400 1.4rem/1 "Alfa Slab One",Rockwell,Georgia,serif;position:relative;z-index:1;flex:none;box-shadow:0 0 0 4px #F7F5F1}
+.v-tag span{background:#111A21;color:#FFF8E6;font-weight:700;letter-spacing:.02em;padding:.45rem 1rem .45rem 1.4rem;margin-left:-12px;border-radius:0 8px 8px 0;font-size:1.05rem}
+.v-card h3{font:600 1.15rem/1.35 "Figtree",system-ui,sans-serif;letter-spacing:0;text-align:center;padding-bottom:.9rem;position:relative;margin:0}
+.v-card h3::after{content:"";position:absolute;left:50%;bottom:0;width:56px;height:3px;background:#E96927;transform:translateX(-50%);border-radius:2px}
+.v-map{width:100%;max-width:280px;height:auto;margin:0 auto;display:block}
+.v-world{max-width:100%;margin-top:auto}
+.v-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #E8E3DA;padding-top:1rem}
+.v-stats div{padding:0 .5rem;text-align:center}
+.v-stats div+div{border-left:2px solid #E96927}
+.v-stats strong{display:block;font:400 2.2rem/1 "Alfa Slab One",Rockwell,Georgia,serif;color:#111A21}
+.v-stats span{display:block;margin-top:.35rem;font-size:.85rem;font-weight:600;color:#4A535B;line-height:1.3}
+.v-icons{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;text-align:center;font-size:.78rem;font-weight:600;color:#4A535B;line-height:1.25}
+.v-icons svg{display:block;width:34px;height:34px;margin:0 auto .4rem;color:#E96927}
+.v-countries{display:grid;gap:1rem}
+.v-country{display:flex;align-items:center;gap:1rem}
+.v-country img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.v-country strong{display:block;color:#E96927;font:400 1.3rem/1.2 "Alfa Slab One",Rockwell,Georgia,serif}
+.v-country span{font-size:.95rem;color:#4A535B}
+.v-note{margin:auto 0 0;background:#111A21;color:#FFF8E6;border-radius:12px;padding:1rem;text-align:center;font-weight:500;line-height:1.45}
+.v-card .v-world+.v-note{margin-top:0}
+@media (max-width:900px){
+  .v-stages{grid-template-columns:1fr;gap:2.5rem;max-width:480px;margin:0 auto}
+  .v-card:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-32px;transform:translateX(-50%) rotate(90deg)}
+}
+
+/* Franchise feature */
+.fr-feature{background:#111A21;color:#FFF8E6;padding:0;overflow:hidden;border-top:10px solid #E96927}
+.fr-top{border-top:0;border-bottom:10px solid #E96927}
+.fr-grid{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;max-width:1400px;margin:0 auto}
+.fr-copy{padding:clamp(3rem,7vw,5.5rem) clamp(1.25rem,4vw,2.5rem) clamp(3rem,7vw,5.5rem) max(clamp(1.25rem,4vw,2.5rem),calc((100vw - 1180px)/2 + 2.5rem))}
+.fr-copy h1,.fr-copy h2{font-family:"Permanent Marker","Alfa Slab One",cursive;text-transform:uppercase;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.08;margin-bottom:1.25rem}
+.fr-copy h1 span,.fr-copy h2 span{display:block;color:#E96927;font-size:1.25em}
+.fr-copy p{color:#D9D3CB;max-width:44ch;font-size:1.1rem;margin-bottom:2rem}
+.fr-shop{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+@media (max-width:860px){
+  .fr-grid{grid-template-columns:1fr}
+  .fr-shop{order:-1;max-height:340px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .fr-copy{padding-top:1rem}
+}
+
+/* Food */
+.food h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:2rem}
+.food-list{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;list-style:none;padding:0;margin:0}
+.food-list li{border-top:4px solid var(--orange);padding-top:1rem}
+.food-list h3{font-size:1.3rem;margin-bottom:.4rem}
+.food-list p{color:var(--muted);font-size:.95rem;margin:0}
+@media (max-width:900px){.food-list{grid-template-columns:repeat(2,1fr);row-gap:2rem}}
+@media (max-width:480px){.food-list{grid-template-columns:1fr}}
+
+/* Page heads */
+.page-head{background:#2F1110;color:#FFF8E6;padding:clamp(3rem,7vw,5rem) 0;position:relative}
+.page-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#E96927 0 40px,#F9EB7D 40px 80px)}
+.page-head h1{font-size:clamp(2.6rem,6.5vw,4.5rem)}
+.page-head p{margin:1rem 0 0;font-size:1.15rem;opacity:.9;max-width:50ch}
+
+/* Story */
+.story-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.story-grid h2{font-size:clamp(2rem,4vw,3rem);position:sticky;top:110px}
+.story-grid h2 small{display:block;font:500 1.1rem/1.4 "Figtree",system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin-bottom:.5rem}
+.prose{max-width:62ch}
+.prose p:first-child{font-size:1.3rem;line-height:1.5;color:var(--ink)}
+.prose p{color:var(--muted)}
+.prose p:first-child{color:var(--ink)}
+@media (max-width:860px){.story-grid{grid-template-columns:1fr}.story-grid h2{position:static}}
+
+/* Franchise */
+.support{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;list-style:none;padding:0;margin:2.5rem 0 0}
+.support li{background:var(--surface);border-radius:12px;padding:1.25rem;font-weight:600}
+.support li svg{display:block;width:28px;height:28px;margin-bottom:.75rem;color:var(--orange)}
+@media (max-width:900px){.support{grid-template-columns:repeat(2,1fr)}}
+.enquiry{background:var(--surface)}
+.enquiry-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.enquiry h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:1rem}
+.enquiry .note{color:var(--muted)}
+form{background:var(--bg);border-radius:20px;padding:clamp(1.5rem,4vw,2.5rem);display:grid;gap:1.1rem}
+.field{display:grid;gap:.4rem}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.8rem .9rem;width:100%}
+.field input:focus,.field select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px color-mix(in srgb,var(--orange) 30%,transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.check{display:flex;gap:.75rem;align-items:flex-start;font-size:.98rem}
+.check input{width:20px;height:20px;margin-top:.15rem;accent-color:var(--orange);flex:none}
+.err{color:var(--chilli);font-size:.88rem;min-height:0}
+.form-done{display:none;background:var(--bg);border-radius:20px;padding:2.5rem}
+.form-done h3{font-size:1.8rem;margin-bottom:.5rem}
+@media (max-width:860px){.enquiry-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+
+/* Locations */
+.loc-list{display:grid;gap:1.25rem}
+.loc{display:grid;grid-template-columns:200px 1fr auto;gap:2rem;align-items:center;padding:2rem 0;border-bottom:1px solid var(--line)}
+.loc:first-child{border-top:1px solid var(--line)}
+.loc .town{font:400 clamp(2rem,4vw,2.6rem)/1 "Alfa Slab One",Rockwell,Georgia,serif;color:var(--orange)}
+.loc h2{font-size:1.25rem;margin-bottom:.6rem}
+.loc address{font-style:normal;color:var(--muted);margin-bottom:.3rem}
+.loc a.tel{font-weight:600;text-decoration:none}
+.loc a.tel:hover{text-decoration:underline}
+.loc .actions{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:860px){.loc{grid-template-columns:1fr;gap:.9rem}.loc .actions{justify-content:flex-start}}
+
+/* Legal pages */
+.legal mark.ph{background:#F9EB7D;color:#2F1110;border:1px dashed #E96927;border-radius:4px;padding:0 .3em;font-weight:600}
+.legal .updated{font-size:.95rem}
+.legal .table-wrap{overflow-x:auto;margin:0 0 1.25em}
+.legal table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
+.legal th{text-align:left;background:var(--surface);color:var(--ink);padding:.75rem .9rem;border-bottom:2px solid var(--orange)}
+.legal td{padding:.75rem .9rem;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+.legal td:first-child{width:58%}
+.legal{max-width:760px}
+.legal h2{font-size:clamp(1.35rem,2.4vw,1.7rem);margin:2.5rem 0 .9rem;color:var(--ink)}
+.legal p,.legal li,.legal dd{color:var(--muted)}
+.legal p.lead{font-size:1.2rem;color:var(--ink);font-weight:600}
+.legal ul{padding-left:1.25rem;margin:0 0 1em}
+.legal li{margin-bottom:.6rem}
+.legal li::marker{color:var(--orange)}
+.legal a{color:var(--orange);text-underline-offset:3px;overflow-wrap:anywhere}
+.legal dl{display:grid;grid-template-columns:3.5rem 1fr;gap:.7rem 1rem;margin:0}
+.legal dt{font-weight:700;color:var(--orange)}
+.legal dd{margin:0}
+.legal strong{color:var(--ink)}
+
+/* Footer */
+footer{background:#2F1110;color:#FFF8E6;padding:4rem 0 2rem;border-top:6px solid #E96927}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem}
+footer h4{font:400 1.05rem/1.3 "Alfa Slab One",Rockwell,Georgia,serif;margin:0 0 1rem;color:#F9EB7D}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+footer a{text-decoration:none;opacity:.9}
+footer a:hover{text-decoration:underline;opacity:1}
+footer .brand{display:inline-block;background:#FFF6D9;border-radius:16px;padding:.6rem .9rem;margin-bottom:1rem}
+footer .brand img{height:80px}
+footer .tag{opacity:.7;max-width:30ch;font-size:.95rem}
+.social{display:flex;gap:.6rem;margin-top:1.25rem}
+.social a{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,248,230,.35);display:grid;place-items:center}
+.social svg{width:18px;height:18px;fill:currentColor}
+.foot-base{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(255,248,230,.18);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.9rem;opacity:.65}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Paratha Stop home">
+      <img src="images/logo.webp" alt="Paratha Stop">
+    </a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#our-story">Our story</a></li>
+        <li><a href="#franchise">Franchise</a></li>
+        <li><a href="#locations">Locations</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#locations">Order online</a>
+    <button class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="content">
+
+<!-- HOME -->
+<div class="page" id="page-home">
+  <section class="hero">
+    <svg class="corner tl" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="88"/><g><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(0 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(30 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(60 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(90 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(120 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(150 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(180 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(210 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(240 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(270 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(300 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(330 100 100)"/><circle cx="167.6" cy="118.1" r="5"/><circle cx="149.5" cy="149.5" r="5"/><circle cx="118.1" cy="167.6" r="5"/><circle cx="81.9" cy="167.6" r="5"/><circle cx="50.5" cy="149.5" r="5"/><circle cx="32.4" cy="118.1" r="5"/><circle cx="32.4" cy="81.9" r="5"/><circle cx="50.5" cy="50.5" r="5"/><circle cx="81.9" cy="32.4" r="5"/><circle cx="118.1" cy="32.4" r="5"/><circle cx="149.5" cy="50.5" r="5"/><circle cx="167.6" cy="81.9" r="5"/></g></svg><svg class="corner br" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="88"/><g><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(0 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(30 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(60 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(90 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(120 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(150 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(180 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(210 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(240 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(270 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(300 100 100)"/><ellipse cx="100" cy="58" rx="9" ry="22" transform="rotate(330 100 100)"/><circle cx="167.6" cy="118.1" r="5"/><circle cx="149.5" cy="149.5" r="5"/><circle cx="118.1" cy="167.6" r="5"/><circle cx="81.9" cy="167.6" r="5"/><circle cx="50.5" cy="149.5" r="5"/><circle cx="32.4" cy="118.1" r="5"/><circle cx="32.4" cy="81.9" r="5"/><circle cx="50.5" cy="50.5" r="5"/><circle cx="81.9" cy="32.4" r="5"/><circle cx="118.1" cy="32.4" r="5"/><circle cx="149.5" cy="50.5" r="5"/><circle cx="167.6" cy="81.9" r="5"/></g></svg>
+    <div class="wrap hero-grid" style="position:relative">
+      <div>
+        <h1>Paratha Stop</h1>
+        <p>Bringing the authentic taste of South-Asian street food and home-style cooking to customers in a fresh, exciting and accessible way.</p>
+        <div class="actions">
+          <a class="btn btn-dark" href="#locations">Order online</a>
+          <a class="btn btn-ghost" href="#our-story">Our story</a>
+        </div>
+      </div>
+      <figure class="hero-photo"><img src="images/food.webp" alt="A giant paratha topped with an omelette, served with kebabs, chips, salad and chicken tikka"></figure>
+    </div>
+  </section>
+
+  <section class="collect">
+    <div class="wrap">
+      <h2>Order for click & collect</h2>
+      <p class="lead">Choose your nearest branch to see the menu and order.</p>
+      <div class="branch-row">
+        <a class="branch-link" href="https://parathastop.co.uk/menu/2-paratha-stop-blackburn" target="_blank" rel="noopener">
+          <div><strong>Blackburn</strong><span>95 Whalley Range</span></div>
+          <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="branch-link" href="https://parathastop.co.uk/menu/1-paratha-stop-bolton" target="_blank" rel="noopener">
+          <div><strong>Bolton</strong><span>Horsfield St</span></div>
+          <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="branch-link" href="https://parathastop.co.uk/menu/4-paratha-stop-bradford-bd7" target="_blank" rel="noopener">
+          <div><strong>Bradford</strong><span>384 Great Horton Rd</span></div>
+          <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="branch-link" href="https://parathastop.co.uk/menu/8-paratha-stop-bury" target="_blank" rel="noopener">
+          <div><strong>Bury</strong><span>Bridge Street</span></div>
+          <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="fr-feature">
+    <div class="fr-grid">
+      <div class="fr-copy">
+        <h2>Ready to join the <span>Paratha Stop</span> family?</h2>
+        <p>Bring a taste of home to your community. Join our growing franchise network and build something exciting with Paratha Stop.</p>
+        <a class="btn btn-primary" href="#franchise">Explore franchise opportunities</a>
+      </div>
+      <img class="fr-shop" src="images/franchise-shop.webp" alt="Illustration of a Paratha Stop restaurant at night">
+    </div>
+  </section>
+
+  <section class="food">
+    <div class="wrap">
+      <h2>Try our delicious food</h2>
+      <ul class="food-list">
+        <li><h3>Parathas</h3><p>Freshly prepared, made to order.</p></li>
+        <li><h3>Curries</h3><p>Hearty, home-style favourites.</p></li>
+        <li><h3>Street food</h3><p>South-Asian classics with modern twists.</p></li>
+        <li><h3>Drinks</h3><p>Hot, cold and everything in between.</p></li>
+        <li><h3>Desserts</h3><p>Indulgent ways to finish.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- OUR STORY -->
+<div class="page" id="page-our-story">
+  <div class="page-head"><div class="wrap"><h1>Our story</h1></div></div>
+  <section>
+    <div class="wrap story-grid">
+      <h2><small>Welcome to</small>Paratha Stop</h2>
+      <div class="prose">
+        <p>Paratha Stop is a modern British-Asian food brand built around one simple idea: bringing the authentic taste of South-Asian street food and home-style cooking to customers in a fresh, exciting and accessible way.</p>
+        <p>Founded with a passion for great food and memorable hospitality, Paratha Stop has grown from a single location into an expanding multi-brand site with a clear vision to become one of the UK’s leading paratha café and desi food franchises.</p>
+        <p>Our menu combines traditional favourites with modern twists, offering customers an experience that is authentic, generous and full of flavour. From freshly prepared parathas and hearty curries to street-food favourites, drinks and indulgent desserts, every product is created with a focus on quality, consistency and customer satisfaction.</p>
+        <p>At the heart of Paratha Stop is our commitment to delivering a consistent experience across every location. Our franchise model is designed to give ambitious entrepreneurs the opportunity to operate under a recognised brand while benefiting from established systems, operational guidance, training, marketing support and an experienced central team.</p>
+        <a class="btn btn-green" href="#franchise">Franchise enquiry</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FRANCHISE -->
+<div class="page" id="page-franchise">
+  <section class="fr-feature fr-top">
+    <div class="fr-grid">
+      <div class="fr-copy">
+        <h1>Ready to join the <span>Paratha Stop</span> family?</h1>
+        <p>Bring a taste of home to your community. Join our growing franchise network and build something exciting with Paratha Stop.</p>
+        <a class="btn btn-primary" href="#franchise-form">Make a franchise enquiry</a>
+      </div>
+      <img class="fr-shop" src="images/franchise-shop.webp" alt="Illustration of a Paratha Stop restaurant at night">
+    </div>
+  </section>
+  <section>
+    <div class="wrap story-grid">
+      <h2><small>Welcome to</small>Paratha Stop</h2>
+      <div class="prose">
+        <p>Paratha Stop is a modern British-Asian food brand built around one simple idea: bringing the authentic taste of South-Asian street food and home-style cooking to customers in a fresh, exciting and accessible way.</p>
+        <p>Founded with a passion for great food and memorable hospitality, Paratha Stop has grown from a single location into an expanding multi-brand site with a clear vision to become one of the UK’s leading paratha café and desi food franchises.</p>
+        <p>Our menu combines traditional favourites with modern twists, offering customers an experience that is authentic, generous and full of flavour. From freshly prepared parathas and hearty curries to street-food favourites, drinks and indulgent desserts, every product is created with a focus on quality, consistency and customer satisfaction.</p>
+        <p>At the heart of Paratha Stop is our commitment to delivering a consistent experience across every location. Our franchise model is designed to give ambitious entrepreneurs the opportunity to operate under a recognised brand while benefiting from:</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="support">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Established systems</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Operational guidance</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg>Training</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 001 1h3l5 4V6L7 10H4a1 1 0 00-1 1z"/><path d="M16 9a4 4 0 010 6"/></svg>Marketing support</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-4 3.5-4S22 18 22 20"/></svg>Experienced central team</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="vision">
+    <div class="wrap">
+      <div class="v-head">
+        <h2>Our vision is big. <span>Our plan is clear.</span></h2>
+        <p>By the second quarter of 2027, we will be the most accessible South Asian food brand in the UK – and just getting started globally.</p>
+      </div>
+      <ol class="v-stages">
+        <li class="v-card">
+          <div class="v-tag"><b>1</b><span>Now – July 2026</span></div>
+          <h3>Strong foundation. Rapid growth in progress.</h3>
+          <img class="v-map" src="images/map-uk-now.webp" alt="Map of the UK with Paratha Stop sites concentrated across the North and Midlands" loading="lazy">
+          <div class="v-stats">
+            <div><strong>35+</strong><span>Locations signed</span></div>
+            <div><strong>23</strong><span>Petrol stations in partnership</span></div>
+          </div>
+          <p class="v-note">Building a powerful network with a solid infrastructure, brand and systems.</p>
+        </li>
+        <li class="v-card">
+          <div class="v-tag"><b>2</b><span>By Q2 2027</span></div>
+          <h3>Covering all major cities and towns across the UK.</h3>
+          <img class="v-map" src="images/map-uk-2027.webp" alt="Map of the UK with Paratha Stop sites spread across England, Scotland, Wales and Northern Ireland" loading="lazy">
+          <ul class="v-icons">
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h24M7 28V12h6v16M13 28V6h7v22M20 28V15h5v13"/><path d="M9 16h2M9 20h2M15 10h3M15 14h3M15 18h3M22 19h1"/></svg>All major cities</li>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h24M6 28V16l5-4 5 4v12M16 28V11l6-5 6 5v17"/><path d="M10 28v-5h2v5M21 28v-5h2v5M21 14h2"/></svg>Key towns & regions</li>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="10" r="4"/><circle cx="7" cy="13" r="3"/><circle cx="25" cy="13" r="3"/><path d="M9 27c0-4 3-7 7-7s7 3 7 7M2 25c0-3 2-5 5-5M30 25c0-3-2-5-5-5"/></svg>Strong local presence</li>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28h24M7 28v-6h4v6M14 28v-10h4v10M21 28V13h4v15"/><path d="M5 15l7-6 5 3 9-7M21 5h5v5"/></svg>Sustainable growth</li>
+          </ul>
+          <p class="v-note">A nationwide brand. A local favourite. Accessible everywhere.</p>
+        </li>
+        <li class="v-card">
+          <div class="v-tag"><b>3</b><span>Beyond 2027</span></div>
+          <h3>Taking Paratha Stop to the world.</h3>
+          <div class="v-countries">
+            <div class="v-country"><img src="images/flag-canada.webp" alt="" loading="lazy"><div><strong>Canada</strong><span>Bringing our flavours to a new nation.</span></div></div>
+            <div class="v-country"><img src="images/flag-uae.webp" alt="" loading="lazy"><div><strong>UAE</strong><span>Expanding in the heart of global opportunity.</span></div></div>
+          </div>
+          <img class="v-map v-world" src="images/map-world.webp" alt="World map marking the UK, Canada and the UAE" loading="lazy">
+          <p class="v-note">From the UK to the world. One brand. Endless possibilities.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="enquiry" id="franchise-form">
+    <div class="wrap enquiry-grid">
+      <div>
+        <h2>Unlock new revenue with our expertise</h2>
+        <p class="note">Tell us a little about yourself and where you’d like to open. Our franchise team will be in touch.</p>
+      </div>
+      <div>
+        <form novalidate>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><span class="err"></span></div>
+          <div class="two">
+            <div class="field"><label for="f-phone">Contact number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><span class="err"></span></div>
+            <div class="field"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
+          </div>
+          <div class="field"><label for="f-loc">Location interested in</label>
+            <select id="f-loc" name="location" required>
+              <option value="">Select a location</option>
+              <option>London</option><option>Manchester</option><option>Birmingham</option><option>Leeds</option>
+              <option>Glasgow</option><option>Edinburgh</option><option>Bristol</option><option>Other</option>
+            </select><span class="err"></span></div>
+          <label class="check"><input type="checkbox" name="capital" id="f-cap">I have a capital of £70,000 – £100,000 to invest</label>
+          <button class="btn btn-green" type="submit" style="justify-self:start">Send enquiry</button>
+        </form>
+        <div class="form-done" role="status" aria-live="polite">
+          <h3>Enquiry sent</h3>
+          <p>Thanks for your interest in Paratha Stop. Our franchise team will contact you soon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LOCATIONS -->
+<div class="page" id="page-locations">
+  <div class="page-head"><div class="wrap"><h1>Our locations</h1><p>Visit us at any of our four Paratha Stop branches across the UK.</p></div></div>
+  <section>
+    <div class="wrap loc-list">
+      <article class="loc">
+        <div class="town">Blackburn</div>
+        <div>
+          <h2>Paratha Stop Blackburn</h2>
+          <address>Fl 1, Paratha Stop, 95 Whalley Range, Blackburn BB1 6EE</address>
+          <a class="tel" href="tel:+441254720806">+44 1254 720806</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/place/paratha+stop+Blackburn/data=!4m2!3m1!1s0x487b9f01576e9ea9:0x43c5ac101b79bf1b" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-primary" href="https://parathastop.co.uk/menu/2-paratha-stop-blackburn" target="_blank" rel="noopener">Order online</a>
+        </div>
+      </article>
+      <article class="loc">
+        <div class="town">Bolton</div>
+        <div>
+          <h2>Paratha Stop Bolton</h2>
+          <address>Horsfield St, Bolton BL3 4LU</address>
+          <a class="tel" href="tel:+44120461500">+44 1204 61500</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/place/paratha+stop+Bolton/data=!4m2!3m1!1s0x487ba7972082fcf5:0xaa35d4e143fd7a1c" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-primary" href="https://parathastop.co.uk/menu/1-paratha-stop-bolton" target="_blank" rel="noopener">Order online</a>
+        </div>
+      </article>
+      <article class="loc">
+        <div class="town">Bradford</div>
+        <div>
+          <h2>Paratha Stop Bradford</h2>
+          <address>384 Great Horton Rd, Bradford BD7 3HS</address>
+          <a class="tel" href="tel:+441274780543">+44 1274 780543</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/place/Paratha+stop+Bradford/data=!4m2!3m1!1s0x0:0xb4844638e325b910" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-primary" href="https://parathastop.co.uk/menu/4-paratha-stop-bradford-bd7" target="_blank" rel="noopener">Order online</a>
+        </div>
+      </article>
+      <article class="loc">
+        <div class="town">Bury</div>
+        <div>
+          <h2>Paratha Stop Bury</h2>
+          <address>Bell Lane Service Station, Bridge Street, Bury BL9 6HH</address>
+          <a class="tel" href="tel:+447824811859">07824 811859</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Bell+Lane+Service+Station+Bridge+Street+Bury+BL9+6HH" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-primary" href="https://parathastop.co.uk/menu/8-paratha-stop-bury" target="_blank" rel="noopener">Order online</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- PRIVACY POLICY -->
+<div class="page" id="page-privacy-policy">
+  <div class="page-head"><div class="wrap"><h1>Privacy policy</h1></div></div>
+  <section>
+    <div class="wrap legal">
+      <p class="lead">This policy explains how Paratha Stop collects, uses and protects your personal information when you use this website, order from us online or make a franchise enquiry.</p>
+      <p class="updated">Last updated: <mark class="ph">[date]</mark></p>
+
+      <h2>1. Who we are</h2>
+      <p>This website is run by Paratha Stop Ltd, a company registered in England and Wales (company number 14117594). Our registered office is <mark class="ph">[registered office address]</mark>.</p>
+      <p>We are the “controller” of the personal information described in this policy, which means we decide how and why it is used. If you have any questions, you can contact us at <mark class="ph">[privacy email address]</mark> or write to us at Horsfield St, Bolton BL3 4LU, United Kingdom.</p>
+
+      <h2>2. Information we collect</h2>
+      <p><strong>When you make a franchise enquiry:</strong> your name, contact number, email address, the location you are interested in, whether you have the capital to invest, and anything else you tell us during our conversations.</p>
+      <p><strong>When you order online:</strong> your name, phone number, email address, delivery address (for delivery orders), the items you order, your order history and any notes you add, such as allergy information or delivery instructions.</p>
+      <p><strong>When you contact us:</strong> your name, contact details and the content of your message, call or complaint.</p>
+      <p><strong>When you visit this website:</strong> limited technical information such as your IP address, browser type and the pages you visit, which our hosting provider records in standard server logs.</p>
+      <p>If you tell us about an allergy or dietary requirement, this may reveal information about your health. We only use it to prepare your order safely.</p>
+
+      <h2>3. How we use your information</h2>
+      <p>Data protection law requires us to have a lawful basis for each way we use your information. These are:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What we use it for</th><th>Lawful basis</th></tr></thead>
+          <tbody>
+            <tr><td>Preparing, delivering or getting your order ready for collection, and contacting you about it (for example, by email or SMS)</td><td>Performing our contract with you</td></tr>
+            <tr><td>Responding to your franchise enquiry and assessing whether a franchise is right for you</td><td>Taking steps at your request before entering into a contract, and our legitimate interest in growing our business</td></tr>
+            <tr><td>Handling questions, feedback and complaints</td><td>Our legitimate interest in providing good customer service</td></tr>
+            <tr><td>Preventing fraud and keeping our website and systems secure</td><td>Our legitimate interest in protecting our business and customers</td></tr>
+            <tr><td>Sending you offers and news about Paratha Stop</td><td>Your consent, which you can withdraw at any time</td></tr>
+            <tr><td>Keeping financial records and meeting other legal duties</td><td>Complying with our legal obligations</td></tr>
+            <tr><td>Using allergy or dietary information to prepare your order safely</td><td>Your explicit consent, given when you provide it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>We will only send you marketing if you have agreed to it. Every marketing message will include a simple way to unsubscribe.</p>
+
+      <h2>4. Online ordering and payments</h2>
+      <p>Our online ordering system is provided by TEPOSCloud, a trading name of YP Solutions Ltd (Freckleton Business Centre, Freckleton Street, Blackburn BB2 2AL). When you order online, they process your order and payment details on our behalf. Card payments are handled by their payment providers, and we do not store your full card details.</p>
+      <p>Please read our <a href="#terms-conditions">terms and conditions</a> for more about ordering.</p>
+
+      <h2>5. Who we share your information with</h2>
+      <p>We only share your information where we need to, with:</p>
+      <ul>
+        <li>our online ordering and payment providers, to process your orders;</li>
+        <li>the Paratha Stop branch preparing your order, some of which may be run by franchise partners;</li>
+        <li>delivery drivers, who receive your name, address and phone number to deliver your order;</li>
+        <li>our website hosting and IT service providers;</li>
+        <li>professional advisers such as accountants, lawyers and insurers; and</li>
+        <li>the police, regulators or other authorities, where the law requires us to.</li>
+      </ul>
+      <p>We never sell your personal information.</p>
+
+      <h2>6. Cookies</h2>
+      <p>This website does not currently use cookies for analytics or advertising. It loads fonts from Google Fonts, which means your browser connects to Google’s servers and shares your IP address with Google. You can read <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a> for more information.</p>
+      <p>Our online ordering pages may use cookies needed to run your basket and checkout. If we add analytics or advertising cookies in the future, we will ask for your consent first and update this policy.</p>
+
+      <h2>7. Transfers outside the UK</h2>
+      <p>Some of our service providers, such as Google, may process information outside the UK. Where this happens, we make sure appropriate safeguards are in place, such as UK adequacy regulations or the UK International Data Transfer Agreement.</p>
+
+      <h2>8. How long we keep your information</h2>
+      <ul>
+        <li><strong>Order records:</strong> 6 years, to meet tax and accounting requirements.</li>
+        <li><strong>Franchise enquiries:</strong> 2 years from our last contact if no franchise agreement is made.</li>
+        <li><strong>Marketing preferences:</strong> until you unsubscribe or ask us to stop.</li>
+        <li><strong>Customer service messages and complaints:</strong> 2 years from when the matter is closed.</li>
+      </ul>
+      <p>After this, we securely delete or anonymise your information.</p>
+
+      <h2>9. Keeping your information safe</h2>
+      <p>We use appropriate technical and organisational measures to protect your personal information, and only allow access to people who need it. Our providers are bound by contract to keep your information secure.</p>
+
+      <h2>10. Your rights</h2>
+      <p>Under UK data protection law, you have the right to:</p>
+      <ul>
+        <li>ask for a copy of the personal information we hold about you;</li>
+        <li>ask us to correct information that is wrong or incomplete;</li>
+        <li>ask us to delete your information;</li>
+        <li>ask us to limit how we use your information;</li>
+        <li>object to us using your information based on our legitimate interests, and to direct marketing at any time;</li>
+        <li>ask us to transfer your information to another organisation; and</li>
+        <li>withdraw your consent at any time, where we rely on it.</li>
+      </ul>
+      <p>To use any of these rights, contact us at <mark class="ph">[privacy email address]</mark>. We will respond within one month. There is usually no charge.</p>
+
+      <h2>11. Complaints</h2>
+      <p>If you are unhappy with how we have handled your information, please contact us first so we can try to put it right. You also have the right to complain to the Information Commissioner’s Office (ICO), the UK’s data protection regulator, at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk/make-a-complaint</a> or by calling <a href="tel:03031231113">0303 123 1113</a>.</p>
+
+      <h2>12. Children</h2>
+      <p>You must be 18 or over to place an order or make a franchise enquiry through this website. We do not knowingly collect information from children.</p>
+
+      <h2>13. Changes to this policy</h2>
+      <p>We may update this policy from time to time. The latest version will always be on this page, with the date it was last updated shown at the top.</p>
+    </div>
+  </section>
+</div>
+
+<!-- TERMS & CONDITIONS -->
+<div class="page" id="page-terms-conditions">
+  <div class="page-head"><div class="wrap"><h1>Terms & conditions</h1></div></div>
+  <section>
+    <div class="wrap legal">
+      <p class="lead">Here are the terms and conditions on which you may order the products available on this Website.</p>
+      <p>In these Terms, when we refer to “we” or “us”, we mean the Company ‘TEPOSCloud’.</p>
+      <p>When we refer to “takeaway” or “our” we mean <strong>‘Paratha Stop’</strong>.</p>
+      <p>When we refer to “you” or “your” we mean you, the person accessing or using the Websites.</p>
+
+      <h2>1. Information about us</h2>
+      <dl>
+        <dt>1.1</dt><dd>TEPOSCloud is a trading name for YP Solutions Ltd, whose registered office is at Freckleton Business Centre, Freckleton Street, Blackburn BB2 2AL, Lancashire.</dd>
+      </dl>
+
+      <h2>2. Ordering products</h2>
+      <dl>
+        <dt>2.1</dt><dd>You may order Products online directly from us via this Website if you wish to collect your products (“Collection Orders”) or for home delivery by us (“Delivery Orders”).</dd>
+        <dt>2.2</dt><dd>You must be at least 18 years old to place an order online.</dd>
+        <dt>2.3</dt><dd>In order to place an Order for delivery or collection on the Website, you will need to provide certain details requested on the site; this information will only be used to process the order or contact you if we have any queries on your order.</dd>
+        <dt>2.4</dt><dd>Once your order has been placed we will confirm acceptance of your order, which you will receive as confirmation on-screen as well as an email confirming the information you included in your Order. The Order will become legally binding on you and the takeaway when we accept the order and send you the email confirmation.</dd>
+        <dt>2.5</dt><dd>To discuss order status and any changes to the order you will need to contact the takeaway.</dd>
+      </dl>
+
+      <h2>3. Collection</h2>
+      <dl>
+        <dt>3.1</dt><dd>Collection time will be set out during the ordering process.</dd>
+        <dt>3.2</dt><dd>If you do not collect your Order within one hour of your collection time, your Products will be disposed of and you will not receive a refund.</dd>
+      </dl>
+
+      <h2>4. Delivery</h2>
+      <dl>
+        <dt>4.1</dt><dd>All delivery times are estimates and the actual delivery time may vary from this estimate. You should also be aware that if you request, and the takeaway agrees, to change your delivery address following submission of an Order, this may lead to a significant delay in your delivery time.</dd>
+        <dt>4.2</dt><dd>If, during delivery of an Order, you fail to take delivery of the order within 5 minutes of our delivery driver’s arrival, the order will return to the takeaway and you will not receive a refund; the takeaway will also not be liable to make a second delivery attempt.</dd>
+      </dl>
+
+      <h2>5. Payment</h2>
+      <dl>
+        <dt>5.1</dt><dd>The prices for the Products and for delivery are set out on the website. Please note that if your Delivery Order is below a minimum value then an additional charge, as set out on the website during the ordering process, may also apply.</dd>
+        <dt>5.2</dt><dd>Some of the Products may be incorrectly priced. If the Product’s price at the time of your order is higher than the price stated to you, the takeaway will contact you before we accept your Order. If the takeaway accepts your order where a pricing error is obvious and unmistakeable and could reasonably have been recognised by you as a mispricing, the takeaway may end the contract and refund you any sums you have paid.</dd>
+        <dt>5.3</dt><dd>If your payment is not authorised, your order will not be sent to the takeaway and the takeaway will not fulfil your order.</dd>
+        <dt>5.4</dt><dd>All payments are taken by TEPOSCloud, which is a trading name for YP Solutions Ltd.</dd>
+        <dt>5.5</dt><dd>For any queries on payment you may call <a href="tel:+441254664064">01254 664 064</a> or email <a href="mailto:help@y-p.uk">help@y-p.uk</a> with details of the takeaway and order number.</dd>
+      </dl>
+
+      <h2>6. Cancellation and refunds</h2>
+      <dl>
+        <dt>6.1</dt><dd>You do not have a right to cancel any contract for Products under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013.</dd>
+        <dt>6.2</dt><dd>You may request that your Order is cancelled or changed after it has been submitted, but this will only be possible before the takeaway has received the Order or started making your order. No refund will be provided if you cancel the order after it has been received and is being made.</dd>
+        <dt>6.3</dt><dd>If you cancel your Order, your original payment will be processed and thereafter we will provide a refund.</dd>
+        <dt>6.4</dt><dd>If the takeaway is unable to fulfil your Order or any of the Products in a particular Order, we will refund the value of the Product(s) that we were unable to fulfil and, if the full Order is cancelled, any delivery and service charges.</dd>
+      </dl>
+
+      <h2>7. Our liability</h2>
+      <dl>
+        <dt>7.1</dt><dd>Nothing in these Terms excludes or limits our liability for:</dd>
+        <dt>7.1.1</dt><dd>death or personal injury caused by our negligence;</dd>
+        <dt>7.1.2</dt><dd>fraud or fraudulent misrepresentation; and</dd>
+        <dt>7.1.3</dt><dd>any matter in respect of which it would be unlawful for us to exclude or restrict our liability.</dd>
+        <dt>7.2</dt><dd>Nothing in these Terms affects your statutory rights. Advice about your statutory rights is available from your local Citizens Advice Bureau or Trading Standards Office.</dd>
+      </dl>
+
+      <h2>8. Changes to these Terms</h2>
+      <dl>
+        <dt>8.1</dt><dd>We may make changes to these Terms and Conditions from time to time. Terms applicable at the time of your Order will apply to that Order. Please check these Terms regularly to ensure that you understand the Terms that apply at the time that you order the Products.</dd>
+      </dl>
+
+      <h2>9. Governing law and jurisdiction</h2>
+      <dl>
+        <dt>9.1</dt><dd>These Terms are governed by the laws of England and Wales. This means that your order and any dispute or claim arising out of or in connection therewith will be governed by English law.</dd>
+      </dl>
+
+      <h2>10. Contacting us</h2>
+      <dl>
+        <dt>10.1</dt><dd>Should you have any reasons for a complaint, we will endeavour to resolve the issue and avoid any re-occurrence in the future. You can contact us using the details provided on our <a href="#locations">locations page</a>.</dd>
+      </dl>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#home">
+          <img src="images/logo.webp" alt="Paratha Stop">
+        </a>
+        <p class="tag">Authentic South-Asian street food and home-style cooking.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/profile.php?id=100094131031169" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+          <a href="https://www.instagram.com/parathastop_official/?hl=en" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 100 9.4 4.7 4.7 0 000-9.4zm0 7.7a3 3 0 110-6 3 3 0 010 6zm4.9-8.9a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2zM21.9 7c-.1-1.5-.4-2.8-1.5-3.9S18 1.7 16.5 1.6C15 1.5 9 1.5 7.5 1.6 6 1.7 4.7 2 3.6 3.1S2.1 5.5 2 7c-.1 1.5-.1 7.5 0 9 .1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 7.5.1 9 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-7.5.1-9zm-2.2 11.1c-.3.8-1 1.5-1.8 1.8-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4c-.8-.3-1.5-1-1.8-1.8-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7c.3-.8 1-1.5 1.8-1.8C7.6 4.4 10.6 4.5 12 4.5s4.4-.1 5.7.4c.8.3 1.5 1 1.8 1.8.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="#our-story">Our story</a></li>
+          <li><a href="#franchise">Franchise</a></li>
+          <li><a href="#locations">Locations</a></li>
+          <li><a href="#locations">Menu</a></li>
+          <li><a href="#privacy-policy">Privacy policy</a></li>
+          <li><a href="#terms-conditions">Terms & conditions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+44120461500">+44 1204 61500</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Head office</h4>
+        <ul><li>Horsfield St, Bolton BL3 4LU, United Kingdom</li></ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Paratha Stop. All rights reserved.</span>
+      <span>Designed by YP Solutions</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Laccha paratha spiral paths
+function spiral(cx, cy, turns, maxR, steps){
+  let d = "";
+  for (let i = 0; i <= steps; i++){
+    const t = i / steps, a = t * turns * 2 * Math.PI, r = 4 + t * maxR;
+    d += (i ? "L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1);
+  }
+  return d;
+}
+document.querySelectorAll(".big-spiral").forEach(p => p.setAttribute("d", spiral(200, 200, 6.5, 145, 900)));
+
+// Routing
+const pages = ["home", "our-story", "franchise", "locations", "privacy-policy", "terms-conditions"];
+const nav = document.getElementById("nav");
+const toggle = document.querySelector(".menu-toggle");
+function route(){
+  const h = location.hash.slice(1);
+  let page = pages.includes(h) ? h : "home";
+  if (h === "franchise-form") page = "franchise";
+  document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === "page-" + page));
+  document.querySelectorAll("nav a").forEach(a => {
+    a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + page);
+    if (a.hasAttribute("aria-current")) a.setAttribute("aria-current", "page");
+  });
+  nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false");
+  if (h === "franchise-form") document.getElementById("franchise-form").scrollIntoView();
+  else window.scrollTo(0, 0);
+  const titles = {home:"Paratha Stop – South-Asian street food & home-style cooking","our-story":"Our story – Paratha Stop",franchise:"Franchise – Paratha Stop",locations:"Locations – Paratha Stop","privacy-policy":"Privacy policy – Paratha Stop","terms-conditions":"Terms & conditions – Paratha Stop"};
+  document.title = titles[page];
+}
+window.addEventListener("hashchange", route);
+route();
+toggle.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open);
+});
+
+// Franchise form validation
+const form = document.querySelector("form");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  let ok = true;
+  const msgs = {name:"Enter your name.", phone:"Enter a contact number.", email:"Enter a valid email address.", location:"Choose a location."};
+  form.querySelectorAll("[required]").forEach(el => {
+    const err = el.parentElement.querySelector(".err");
+    const valid = el.value.trim() && (el.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
+    err.textContent = valid ? "" : msgs[el.name];
+    el.setAttribute("aria-invalid", !valid);
+    if (!valid && ok){ el.focus(); ok = false; }
+  });
+  if (!ok) return;
+  form.style.display = "none";
+  document.querySelector(".form-done").style.display = "block";
+});
+</script>
+</body>
+</html>
