@@ -1,0 +1,86 @@
+name: Upload to staging or live
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Where to upload"
+        type: choice
+        options: [staging, live]
+        default: staging
+      dry_run:
+        description: "Only report what is on the server"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-${{ inputs.target || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Upload changed files with the cPanel API (HTTPS)
+        if: vars.DEPLOY_METHOD == 'cpanel'
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST || vars.CPANEL_HOST || secrets.FTP_SERVER }}
+          CPANEL_USERNAME: ${{ secrets.CPANEL_USERNAME || vars.CPANEL_USERNAME }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN || vars.CPANEL_API_TOKEN }}
+          CPANEL_DEPLOY_DIR: ${{ inputs.target == 'live' && (vars.CPANEL_LIVE_DIR || 'public_html') || vars.CPANEL_DEPLOY_DIR || secrets.CPANEL_DEPLOY_DIR }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          BACKUP_DIR: ${{ inputs.target == 'live' && 'site-backup-before-rebuild' || '' }}
+          CPANEL_PORT: ${{ vars.CPANEL_PORT || '2083' }}
+          LOCAL_DIR: public
+        run: |
+          missing=""
+          for v in CPANEL_HOST CPANEL_USERNAME CPANEL_API_TOKEN CPANEL_DEPLOY_DIR; do
+            [ -z "${!v}" ] && missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then echo "::error::Missing settings:$missing"; exit 1; fi
+          python scripts/cpanel_deploy.py
+
+      - name: Check FTP settings are present
+        if: vars.DEPLOY_METHOD != 'cpanel'
+        id: cfg
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+        run: |
+          missing=""
+          [ -z "$FTP_SERVER" ] && missing="$missing FTP_SERVER"
+          [ -z "$FTP_USERNAME" ] && missing="$missing FTP_USERNAME"
+          [ -z "$FTP_PASSWORD" ] && missing="$missing FTP_PASSWORD"
+          [ -z "$FTP_SERVER_DIR" ] && missing="$missing FTP_SERVER_DIR(variable)"
+          # Accept "ftp://host/", "host:21" or stray spaces in FTP_SERVER: keep only the host name.
+          host=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#[/:].*$##')
+          echo "::add-mask::$host"
+          echo "FTP_HOST=$host" >> "$GITHUB_ENV"
+          if [ -n "$missing" ]; then
+            echo "::warning::Skipping upload. Missing:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload changed files over FTP
+        if: steps.cfg.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ env.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || '21' }}
+          local-dir: ./public/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
