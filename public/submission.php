@@ -54,7 +54,7 @@ $recaptcha = array_merge([
 $recipientAddress = $config['recipient']['address'] ?? 'parathastop@chef.net';
 $recipientName = $config['recipient']['name'] ?? 'Paratha Stop Franchise Team';
 
-function respond(int $status, array $payload): never
+function respond(int $status, array $payload): void
 {
     http_response_code($status);
     header('Content-Type: application/json; charset=UTF-8');
@@ -180,7 +180,7 @@ if ($recaptchaToken === '') {
 }
 
 try {
-    if (str_starts_with($recaptcha['secret_key'], 'replace-with-')) {
+    if (strpos($recaptcha['secret_key'], 'replace-with-') === 0) {
         throw new RuntimeException('The reCAPTCHA secret key has not been configured.');
     }
 
@@ -244,7 +244,7 @@ $textBody = implode(PHP_EOL, [
 ]);
 
 try {
-    if ($smtp['host'] === 'smtp.example.com' || str_contains($smtp['password'], 'replace-with-')) {
+    if ($smtp['host'] === 'smtp.example.com' || strpos($smtp['password'], 'replace-with-') !== false) {
         throw new RuntimeException('SMTP credentials have not been configured.');
     }
 
